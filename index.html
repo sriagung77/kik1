@@ -1,0 +1,1019 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Kewirausahaan SMK</title>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow-x: hidden;
+    }
+    
+    html {
+      height: 100%;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); }
+      50% { box-shadow: 0 0 40px rgba(59, 130, 246, 0.8); }
+    }
+    
+    @keyframes slide-in {
+      from { opacity: 0; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    
+    .float-animation {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    .pulse-glow {
+      animation: pulse-glow 2s ease-in-out infinite;
+    }
+    
+    .slide-in {
+      animation: slide-in 0.5s ease-out forwards;
+    }
+    
+    .chapter-card {
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    
+    .chapter-card:hover {
+      transform: translateY(-8px);
+    }
+    
+    .quiz-option {
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    
+    .quiz-option:hover {
+      transform: scale(1.02);
+    }
+    
+    .progress-bar {
+      transition: width 0.5s ease;
+    }
+    
+    .hidden {
+      display: none;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body>
+  <div id="app" class="min-h-full"><!-- Header -->
+   <header class="text-white py-8 px-6 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10">
+     <svg class="w-full h-full" viewbox="0 0 100 100" preserveaspectratio="none"><path d="M0,0 L100,0 L100,100 Q50,80 0,100 Z" fill="white" />
+     </svg>
+    </div>
+    <div class="max-w-6xl mx-auto relative z-10">
+     <div class="flex items-center justify-between">
+      <div>
+       <h1 id="site-title" class="text-4xl font-bold mb-2">Portal Kewirausahaan SMK</h1>
+       <p id="site-subtitle" class="text-xl opacity-90">Kreativitas, Inovasi &amp; Kewirausahaan Kelas 11</p>
+      </div>
+      <div class="float-animation">
+       <svg width="80" height="80" viewbox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="white" opacity="0.2" /> <path d="M50 20 L60 40 L80 45 L65 60 L68 80 L50 70 L32 80 L35 60 L20 45 L40 40 Z" fill="white" />
+       </svg>
+      </div>
+     </div>
+    </div>
+   </header><!-- Main Content -->
+   <main class="max-w-6xl mx-auto px-6 py-8"><!-- Welcome Section -->
+    <div id="welcome-section" class="rounded-2xl shadow-lg p-8 mb-8 slide-in">
+     <div class="flex items-center gap-4 mb-4">
+      <div class="text-5xl">
+       🚀
+      </div>
+      <div>
+       <h2 class="text-3xl font-bold mb-2">Selamat Datang!</h2>
+       <p id="welcome-message" class="text-lg">Selamat datang di pembelajaran kewirausahaan interaktif!</p>
+      </div>
+     </div>
+     <p class="text-lg">Jelajahi materi, pelajari konsep kewirausahaan, dan uji pemahaman Anda dengan kuis interaktif.</p>
+    </div><!-- Chapters Section -->
+    <div id="chapters-section">
+     <h2 class="text-3xl font-bold mb-6 flex items-center gap-3"><span>📚</span> <span>Materi Pembelajaran</span></h2>
+     <div class="grid md:grid-cols-2 gap-6 mb-8"><!-- Chapter 1 -->
+      <div class="chapter-card rounded-xl shadow-lg p-6 border-l-4" data-chapter="1">
+       <div class="flex items-start gap-4">
+        <div class="text-4xl">
+         💡
+        </div>
+        <div class="flex-1">
+         <h3 class="text-2xl font-bold mb-2">Bab 1: Konsep Dasar Kewirausahaan</h3>
+         <p class="mb-4">Memahami pengertian, karakteristik, dan pentingnya kewirausahaan dalam kehidupan.</p><button class="px-6 py-2 rounded-lg font-semibold transition-all hover:shadow-lg" onclick="showChapter(1)"> Mulai Belajar → </button>
+        </div>
+       </div>
+      </div><!-- Chapter 2 -->
+      <div class="chapter-card rounded-xl shadow-lg p-6 border-l-4" data-chapter="2">
+       <div class="flex items-start gap-4">
+        <div class="text-4xl">
+         🎯
+        </div>
+        <div class="flex-1">
+         <h3 class="text-2xl font-bold mb-2">Bab 2: Peluang Usaha</h3>
+         <p class="mb-4">Mengidentifikasi dan menganalisis peluang usaha di sekitar kita.</p><button class="px-6 py-2 rounded-lg font-semibold transition-all hover:shadow-lg" onclick="showChapter(2)"> Mulai Belajar → </button>
+        </div>
+       </div>
+      </div><!-- Chapter 3 -->
+      <div class="chapter-card rounded-xl shadow-lg p-6 border-l-4" data-chapter="3">
+       <div class="flex items-start gap-4">
+        <div class="text-4xl">
+         🎨
+        </div>
+        <div class="flex-1">
+         <h3 class="text-2xl font-bold mb-2">Bab 3: Kreativitas &amp; Inovasi</h3>
+         <p class="mb-4">Mengembangkan kreativitas dan inovasi dalam berwirausaha.</p><button class="px-6 py-2 rounded-lg font-semibold transition-all hover:shadow-lg" onclick="showChapter(3)"> Mulai Belajar → </button>
+        </div>
+       </div>
+      </div><!-- Chapter 4 -->
+      <div class="chapter-card rounded-xl shadow-lg p-6 border-l-4" data-chapter="4">
+       <div class="flex items-start gap-4">
+        <div class="text-4xl">
+         📊
+        </div>
+        <div class="flex-1">
+         <h3 class="text-2xl font-bold mb-2">Bab 4: Rencana Bisnis</h3>
+         <p class="mb-4">Menyusun rencana bisnis yang efektif dan terstruktur.</p><button class="px-6 py-2 rounded-lg font-semibold transition-all hover:shadow-lg" onclick="showChapter(4)"> Mulai Belajar → </button>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Chapter Detail Section -->
+    <div id="chapter-detail" class="hidden"><button onclick="backToHome()" class="mb-6 px-4 py-2 rounded-lg font-semibold flex items-center gap-2 transition-all hover:shadow-lg"> ← Kembali </button>
+     <div class="rounded-2xl shadow-lg p-8 mb-8">
+      <div class="flex items-center gap-4 mb-6">
+       <div id="chapter-icon" class="text-5xl"></div>
+       <div>
+        <h2 id="chapter-title" class="text-3xl font-bold"></h2>
+        <p id="chapter-subtitle" class="text-lg opacity-80"></p>
+       </div>
+      </div>
+      <div id="chapter-content" class="space-y-6"></div>
+      <div class="mt-8 pt-6 border-t"><button onclick="startQuiz()" class="w-full py-4 rounded-xl font-bold text-lg transition-all hover:shadow-xl pulse-glow"> 🎯 Mulai Kuis Pemahaman </button>
+      </div>
+     </div>
+    </div><!-- Quiz Section -->
+    <div id="quiz-section" class="hidden"><button onclick="backToChapter()" class="mb-6 px-4 py-2 rounded-lg font-semibold flex items-center gap-2 transition-all hover:shadow-lg"> ← Kembali ke Materi </button>
+     <div class="rounded-2xl shadow-lg p-8">
+      <div class="mb-6">
+       <h2 class="text-3xl font-bold mb-4">🎯 Kuis Pemahaman</h2>
+       <div class="w-full rounded-full h-3 mb-2">
+        <div id="quiz-progress" class="progress-bar h-full rounded-full" style="width: 0%"></div>
+       </div>
+       <p class="text-sm opacity-70">Pertanyaan <span id="current-question">1</span> dari <span id="total-questions">5</span></p>
+      </div>
+      <div id="quiz-content">
+       <div class="mb-6">
+        <h3 id="question-text" class="text-xl font-semibold mb-4"></h3>
+        <div id="quiz-options" class="space-y-3"></div>
+       </div>
+      </div>
+      <div id="quiz-result" class="hidden">
+       <div class="text-center py-8">
+        <div id="result-icon" class="text-6xl mb-4"></div>
+        <h3 class="text-3xl font-bold mb-2">Hasil Kuis</h3>
+        <p class="text-5xl font-bold mb-4" id="quiz-score"></p>
+        <p class="text-xl mb-6" id="quiz-feedback"></p>
+        <div class="rounded-xl p-6 mb-6">
+         <h4 class="font-bold mb-3">💾 Simpan Hasil Anda</h4><input type="text" id="student-name" placeholder="Masukkan nama Anda" class="w-full px-4 py-3 rounded-lg border-2 mb-3 text-lg"> <button onclick="saveQuizResult()" id="save-btn" class="w-full py-3 rounded-lg font-bold transition-all hover:shadow-lg"> Simpan Hasil </button>
+        </div>
+        <div class="flex gap-4 justify-center"><button onclick="retryQuiz()" class="px-6 py-3 rounded-lg font-semibold transition-all hover:shadow-lg"> 🔄 Coba Lagi </button> <button onclick="backToHome()" class="px-6 py-3 rounded-lg font-semibold transition-all hover:shadow-lg"> 🏠 Ke Beranda </button>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Leaderboard Section -->
+    <div id="leaderboard-section" class="rounded-2xl shadow-lg p-8 mt-8">
+     <h2 class="text-3xl font-bold mb-6 flex items-center gap-3"><span>🏆</span> <span>Papan Peringkat</span></h2>
+     <div id="leaderboard-content" class="space-y-3"></div>
+    </div>
+   </main>
+  </div>
+  <script>
+    const defaultConfig = {
+      background_color: "#3b82f6",
+      surface_color: "#ffffff",
+      text_color: "#1f2937",
+      primary_action_color: "#3b82f6",
+      secondary_action_color: "#6b7280",
+      site_title: "Portal Kewirausahaan SMK",
+      site_subtitle: "Kreativitas, Inovasi & Kewirausahaan Kelas 11",
+      welcome_message: "Selamat datang di pembelajaran kewirausahaan interaktif!",
+      font_family: "system-ui",
+      font_size: 16
+    };
+
+    let currentChapter = 0;
+    let currentQuestionIndex = 0;
+    let quizScore = 0;
+    let quizData = [];
+    let leaderboardData = [];
+
+    const chapters = {
+      1: {
+        icon: "💡",
+        title: "Konsep Dasar Kewirausahaan",
+        subtitle: "Memahami fondasi kewirausahaan",
+        content: [
+          {
+            heading: "Pengertian Kewirausahaan",
+            text: "Kewirausahaan adalah kemampuan kreatif dan inovatif yang dijadikan dasar untuk menciptakan nilai tambah melalui peluang usaha. Seorang wirausahawan adalah individu yang berani mengambil risiko untuk menciptakan sesuatu yang baru dan bernilai."
+          },
+          {
+            heading: "Karakteristik Wirausahawan",
+            text: "Wirausahawan yang sukses memiliki karakteristik khusus: berani mengambil risiko, kreatif dan inovatif, berorientasi pada tujuan, mandiri, optimis, dan memiliki jiwa kepemimpinan. Mereka juga pantang menyerah dan selalu belajar dari kegagalan."
+          },
+          {
+            heading: "Pentingnya Kewirausahaan",
+            text: "Kewirausahaan penting untuk pertumbuhan ekonomi, menciptakan lapangan kerja, mendorong inovasi, dan meningkatkan kesejahteraan masyarakat. Di era modern, kewirausahaan menjadi kunci kemajuan bangsa."
+          }
+        ],
+        quiz: [
+          {
+            question: "Apa yang dimaksud dengan kewirausahaan?",
+            options: [
+              "Kemampuan bekerja di perusahaan besar",
+              "Kemampuan kreatif dan inovatif untuk menciptakan nilai tambah",
+              "Kemampuan mengelola keuangan pribadi",
+              "Kemampuan bekerja dalam tim"
+            ],
+            correct: 1
+          },
+          {
+            question: "Manakah yang BUKAN karakteristik wirausahawan?",
+            options: [
+              "Berani mengambil risiko",
+              "Kreatif dan inovatif",
+              "Selalu menghindari tantangan",
+              "Berorientasi pada tujuan"
+            ],
+            correct: 2
+          },
+          {
+            question: "Mengapa kewirausahaan penting bagi perekonomian?",
+            options: [
+              "Hanya untuk mendapatkan keuntungan pribadi",
+              "Menciptakan lapangan kerja dan mendorong inovasi",
+              "Untuk mengurangi persaingan bisnis",
+              "Hanya untuk orang kaya"
+            ],
+            correct: 1
+          },
+          {
+            question: "Sikap apa yang harus dimiliki wirausahawan saat menghadapi kegagalan?",
+            options: [
+              "Menyerah dan mencari pekerjaan lain",
+              "Menyalahkan orang lain",
+              "Belajar dari kegagalan dan terus mencoba",
+              "Menghindari risiko di masa depan"
+            ],
+            correct: 2
+          },
+          {
+            question: "Apa tujuan utama seorang wirausahawan?",
+            options: [
+              "Menciptakan nilai tambah dan peluang usaha",
+              "Bekerja sesedikit mungkin",
+              "Menghindari tanggung jawab",
+              "Hanya mencari keuntungan maksimal"
+            ],
+            correct: 0
+          }
+        ]
+      },
+      2: {
+        icon: "🎯",
+        title: "Peluang Usaha",
+        subtitle: "Mengidentifikasi dan menganalisis peluang",
+        content: [
+          {
+            heading: "Mengenali Peluang Usaha",
+            text: "Peluang usaha adalah kesempatan yang dapat dimanfaatkan untuk menciptakan atau mengembangkan bisnis. Peluang bisa datang dari kebutuhan pasar yang belum terpenuhi, masalah yang perlu solusi, atau tren yang sedang berkembang."
+          },
+          {
+            heading: "Sumber Peluang Usaha",
+            text: "Peluang usaha dapat ditemukan dari berbagai sumber: hobi dan minat pribadi, kebutuhan masyarakat sekitar, perkembangan teknologi, perubahan gaya hidup, dan masalah yang memerlukan solusi kreatif."
+          },
+          {
+            heading: "Analisis Peluang Usaha",
+            text: "Sebelum memulai usaha, penting untuk menganalisis peluang dengan metode SWOT (Strengths, Weaknesses, Opportunities, Threats). Pertimbangkan juga aspek pasar, kompetitor, modal, dan keberlanjutan usaha."
+          }
+        ],
+        quiz: [
+          {
+            question: "Apa yang dimaksud dengan peluang usaha?",
+            options: [
+              "Kesempatan untuk bekerja di perusahaan",
+              "Kesempatan untuk menciptakan atau mengembangkan bisnis",
+              "Kesempatan untuk mendapat pinjaman bank",
+              "Kesempatan untuk berlibur"
+            ],
+            correct: 1
+          },
+          {
+            question: "Manakah yang merupakan sumber peluang usaha?",
+            options: [
+              "Menunggu bantuan pemerintah",
+              "Kebutuhan masyarakat yang belum terpenuhi",
+              "Meniru bisnis orang lain sepenuhnya",
+              "Menghindari risiko"
+            ],
+            correct: 1
+          },
+          {
+            question: "Apa kepanjangan dari SWOT?",
+            options: [
+              "Sales, Work, Opportunity, Time",
+              "Strengths, Weaknesses, Opportunities, Threats",
+              "Strategy, Work, Organization, Team",
+              "Success, Wealth, Opportunity, Target"
+            ],
+            correct: 1
+          },
+          {
+            question: "Mengapa analisis peluang usaha penting?",
+            options: [
+              "Untuk menunda memulai usaha",
+              "Untuk menghindari risiko sepenuhnya",
+              "Untuk memahami potensi dan tantangan usaha",
+              "Untuk mencari alasan tidak memulai usaha"
+            ],
+            correct: 2
+          },
+          {
+            question: "Dari mana peluang usaha TIDAK dapat ditemukan?",
+            options: [
+              "Hobi dan minat pribadi",
+              "Kebutuhan masyarakat",
+              "Menunggu tanpa melakukan observasi",
+              "Perkembangan teknologi"
+            ],
+            correct: 2
+          }
+        ]
+      },
+      3: {
+        icon: "🎨",
+        title: "Kreativitas & Inovasi",
+        subtitle: "Mengembangkan ide kreatif dan inovatif",
+        content: [
+          {
+            heading: "Pengertian Kreativitas",
+            text: "Kreativitas adalah kemampuan untuk menghasilkan ide-ide baru, unik, dan berguna. Dalam kewirausahaan, kreativitas membantu menciptakan produk atau layanan yang berbeda dari kompetitor dan menarik bagi konsumen."
+          },
+          {
+            heading: "Pengertian Inovasi",
+            text: "Inovasi adalah penerapan ide kreatif menjadi produk, layanan, atau proses yang memberikan nilai tambah. Inovasi bisa berupa produk baru, perbaikan produk lama, atau cara baru dalam melakukan sesuatu."
+          },
+          {
+            heading: "Teknik Mengembangkan Kreativitas",
+            text: "Beberapa teknik untuk mengembangkan kreativitas: brainstorming, mind mapping, SCAMPER (Substitute, Combine, Adapt, Modify, Put to other uses, Eliminate, Reverse), dan design thinking. Latihan rutin dan keterbukaan pikiran sangat penting."
+          }
+        ],
+        quiz: [
+          {
+            question: "Apa yang dimaksud dengan kreativitas?",
+            options: [
+              "Kemampuan meniru produk orang lain",
+              "Kemampuan menghasilkan ide baru dan unik",
+              "Kemampuan bekerja cepat",
+              "Kemampuan menghemat biaya"
+            ],
+            correct: 1
+          },
+          {
+            question: "Apa perbedaan kreativitas dan inovasi?",
+            options: [
+              "Tidak ada perbedaan",
+              "Kreativitas adalah ide, inovasi adalah penerapan ide",
+              "Inovasi lebih mudah dari kreativitas",
+              "Kreativitas hanya untuk seniman"
+            ],
+            correct: 1
+          },
+          {
+            question: "Manakah yang merupakan teknik mengembangkan kreativitas?",
+            options: [
+              "Menghindari diskusi dengan orang lain",
+              "Brainstorming dan mind mapping",
+              "Meniru kompetitor sepenuhnya",
+              "Tidak pernah mencoba hal baru"
+            ],
+            correct: 1
+          },
+          {
+            question: "Apa kepanjangan SCAMPER?",
+            options: [
+              "Strategy, Create, Analyze, Modify, Plan, Execute, Review",
+              "Substitute, Combine, Adapt, Modify, Put to other uses, Eliminate, Reverse",
+              "Sales, Customer, Analysis, Marketing, Product, Evaluation, Result",
+              "Simple, Creative, Active, Modern, Practical, Efficient, Reliable"
+            ],
+            correct: 1
+          },
+          {
+            question: "Mengapa inovasi penting dalam kewirausahaan?",
+            options: [
+              "Untuk membuat produk lebih mahal",
+              "Untuk memberikan nilai tambah dan keunggulan kompetitif",
+              "Untuk mempersulit kompetitor",
+              "Untuk mengurangi kualitas produk"
+            ],
+            correct: 1
+          }
+        ]
+      },
+      4: {
+        icon: "📊",
+        title: "Rencana Bisnis",
+        subtitle: "Menyusun rencana bisnis yang efektif",
+        content: [
+          {
+            heading: "Pengertian Rencana Bisnis",
+            text: "Rencana bisnis adalah dokumen tertulis yang menjelaskan secara rinci tentang usaha yang akan dijalankan, termasuk tujuan, strategi, target pasar, analisis kompetitor, proyeksi keuangan, dan rencana operasional."
+          },
+          {
+            heading: "Komponen Rencana Bisnis",
+            text: "Rencana bisnis yang baik mencakup: ringkasan eksekutif, deskripsi usaha, analisis pasar, strategi pemasaran, struktur organisasi, rencana operasional, dan proyeksi keuangan. Setiap komponen harus disusun dengan detail dan realistis."
+          },
+          {
+            heading: "Manfaat Rencana Bisnis",
+            text: "Rencana bisnis bermanfaat sebagai panduan operasional, alat untuk mendapatkan pendanaan, mengukur kemajuan usaha, mengidentifikasi potensi masalah, dan membuat keputusan strategis yang lebih baik."
+          }
+        ],
+        quiz: [
+          {
+            question: "Apa yang dimaksud dengan rencana bisnis?",
+            options: [
+              "Daftar belanja untuk usaha",
+              "Dokumen tertulis yang menjelaskan detail usaha",
+              "Catatan harian penjualan",
+              "Brosur promosi produk"
+            ],
+            correct: 1
+          },
+          {
+            question: "Manakah yang BUKAN komponen rencana bisnis?",
+            options: [
+              "Analisis pasar",
+              "Proyeksi keuangan",
+              "Daftar teman dan keluarga",
+              "Strategi pemasaran"
+            ],
+            correct: 2
+          },
+          {
+            question: "Apa manfaat utama rencana bisnis?",
+            options: [
+              "Hanya untuk memenuhi persyaratan administrasi",
+              "Sebagai panduan operasional dan alat pendanaan",
+              "Untuk mempersulit kompetitor",
+              "Tidak ada manfaat khusus"
+            ],
+            correct: 1
+          },
+          {
+            question: "Apa yang dimaksud dengan proyeksi keuangan?",
+            options: [
+              "Catatan pengeluaran pribadi",
+              "Perkiraan pendapatan dan biaya usaha di masa depan",
+              "Daftar harga produk",
+              "Laporan pajak tahunan"
+            ],
+            correct: 1
+          },
+          {
+            question: "Mengapa analisis pasar penting dalam rencana bisnis?",
+            options: [
+              "Untuk mengetahui siapa yang akan membeli produk",
+              "Untuk menghindari membuat produk",
+              "Untuk menunda memulai usaha",
+              "Untuk membuat produk lebih mahal"
+            ],
+            correct: 0
+          }
+        ]
+      }
+    };
+
+    const dataHandler = {
+      onDataChanged(data) {
+        leaderboardData = data;
+        updateLeaderboard();
+      }
+    };
+
+    async function initApp() {
+      const initResult = await window.dataSdk.init(dataHandler);
+      if (!initResult.isOk) {
+        console.error("Failed to initialize data SDK");
+      }
+    }
+
+    function showChapter(chapterId) {
+      currentChapter = chapterId;
+      const chapter = chapters[chapterId];
+      
+      document.getElementById('chapters-section').classList.add('hidden');
+      document.getElementById('welcome-section').classList.add('hidden');
+      document.getElementById('leaderboard-section').classList.add('hidden');
+      document.getElementById('chapter-detail').classList.remove('hidden');
+      
+      document.getElementById('chapter-icon').textContent = chapter.icon;
+      document.getElementById('chapter-title').textContent = chapter.title;
+      document.getElementById('chapter-subtitle').textContent = chapter.subtitle;
+      
+      const contentDiv = document.getElementById('chapter-content');
+      contentDiv.innerHTML = '';
+      
+      chapter.content.forEach((section, index) => {
+        const sectionDiv = document.createElement('div');
+        sectionDiv.className = 'slide-in';
+        sectionDiv.style.animationDelay = `${index * 0.1}s`;
+        sectionDiv.innerHTML = `
+          <div class="rounded-xl p-6 mb-4">
+            <h3 class="text-2xl font-bold mb-3">${section.heading}</h3>
+            <p class="text-lg leading-relaxed">${section.text}</p>
+          </div>
+        `;
+        contentDiv.appendChild(sectionDiv);
+      });
+    }
+
+    function startQuiz() {
+      const chapter = chapters[currentChapter];
+      quizData = chapter.quiz;
+      currentQuestionIndex = 0;
+      quizScore = 0;
+      
+      document.getElementById('chapter-detail').classList.add('hidden');
+      document.getElementById('quiz-section').classList.remove('hidden');
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-content').classList.remove('hidden');
+      
+      document.getElementById('total-questions').textContent = quizData.length;
+      
+      showQuestion();
+    }
+
+    function showQuestion() {
+      if (currentQuestionIndex >= quizData.length) {
+        showQuizResult();
+        return;
+      }
+      
+      const question = quizData[currentQuestionIndex];
+      const progress = ((currentQuestionIndex + 1) / quizData.length) * 100;
+      
+      document.getElementById('quiz-progress').style.width = `${progress}%`;
+      document.getElementById('current-question').textContent = currentQuestionIndex + 1;
+      document.getElementById('question-text').textContent = question.question;
+      
+      const optionsDiv = document.getElementById('quiz-options');
+      optionsDiv.innerHTML = '';
+      
+      question.options.forEach((option, index) => {
+        const optionDiv = document.createElement('div');
+        optionDiv.className = 'quiz-option rounded-lg p-4 border-2 cursor-pointer';
+        optionDiv.innerHTML = `
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center font-bold">
+              ${String.fromCharCode(65 + index)}
+            </div>
+            <span class="text-lg">${option}</span>
+          </div>
+        `;
+        optionDiv.onclick = () => selectAnswer(index);
+        optionsDiv.appendChild(optionDiv);
+      });
+    }
+
+    function selectAnswer(selectedIndex) {
+      const question = quizData[currentQuestionIndex];
+      const options = document.querySelectorAll('.quiz-option');
+      
+      options.forEach((option, index) => {
+        option.style.pointerEvents = 'none';
+        if (index === question.correct) {
+          option.style.borderColor = '#10b981';
+          option.style.backgroundColor = '#d1fae5';
+        } else if (index === selectedIndex) {
+          option.style.borderColor = '#ef4444';
+          option.style.backgroundColor = '#fee2e2';
+        }
+      });
+      
+      if (selectedIndex === question.correct) {
+        quizScore++;
+      }
+      
+      setTimeout(() => {
+        currentQuestionIndex++;
+        showQuestion();
+      }, 1500);
+    }
+
+    function showQuizResult() {
+      document.getElementById('quiz-content').classList.add('hidden');
+      document.getElementById('quiz-result').classList.remove('hidden');
+      
+      const percentage = (quizScore / quizData.length) * 100;
+      const scoreText = `${quizScore} / ${quizData.length}`;
+      
+      let icon, feedback;
+      if (percentage >= 80) {
+        icon = '🎉';
+        feedback = 'Luar biasa! Anda sangat memahami materi ini!';
+      } else if (percentage >= 60) {
+        icon = '👍';
+        feedback = 'Bagus! Terus tingkatkan pemahaman Anda!';
+      } else {
+        icon = '💪';
+        feedback = 'Jangan menyerah! Coba pelajari lagi materinya!';
+      }
+      
+      document.getElementById('result-icon').textContent = icon;
+      document.getElementById('quiz-score').textContent = scoreText;
+      document.getElementById('quiz-feedback').textContent = feedback;
+    }
+
+    async function saveQuizResult() {
+      const studentName = document.getElementById('student-name').value.trim();
+      
+      if (!studentName) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = 'rounded-lg p-3 mb-3 text-center';
+        messageDiv.style.backgroundColor = '#fee2e2';
+        messageDiv.style.color = '#991b1b';
+        messageDiv.textContent = 'Mohon masukkan nama Anda';
+        document.getElementById('student-name').parentNode.insertBefore(messageDiv, document.getElementById('student-name'));
+        setTimeout(() => messageDiv.remove(), 3000);
+        return;
+      }
+      
+      if (leaderboardData.length >= 999) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = 'rounded-lg p-3 mb-3 text-center';
+        messageDiv.style.backgroundColor = '#fee2e2';
+        messageDiv.style.color = '#991b1b';
+        messageDiv.textContent = 'Batas maksimum 999 hasil telah tercapai. Mohon hubungi guru untuk menghapus beberapa data.';
+        document.getElementById('student-name').parentNode.insertBefore(messageDiv, document.getElementById('student-name'));
+        setTimeout(() => messageDiv.remove(), 5000);
+        return;
+      }
+      
+      const saveBtn = document.getElementById('save-btn');
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Menyimpan...';
+      
+      const result = await window.dataSdk.create({
+        student_name: studentName,
+        chapter_id: `Bab ${currentChapter}`,
+        quiz_score: quizScore,
+        completed_at: new Date().toISOString()
+      });
+      
+      if (result.isOk) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = 'rounded-lg p-3 mb-3 text-center';
+        messageDiv.style.backgroundColor = '#d1fae5';
+        messageDiv.style.color = '#065f46';
+        messageDiv.textContent = '✓ Hasil berhasil disimpan!';
+        document.getElementById('student-name').parentNode.insertBefore(messageDiv, document.getElementById('student-name'));
+        setTimeout(() => messageDiv.remove(), 3000);
+        
+        document.getElementById('student-name').value = '';
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Simpan Hasil';
+      } else {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = 'rounded-lg p-3 mb-3 text-center';
+        messageDiv.style.backgroundColor = '#fee2e2';
+        messageDiv.style.color = '#991b1b';
+        messageDiv.textContent = 'Gagal menyimpan hasil. Silakan coba lagi.';
+        document.getElementById('student-name').parentNode.insertBefore(messageDiv, document.getElementById('student-name'));
+        setTimeout(() => messageDiv.remove(), 3000);
+        
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Simpan Hasil';
+      }
+    }
+
+    function updateLeaderboard() {
+      const leaderboardDiv = document.getElementById('leaderboard-content');
+      
+      if (leaderboardData.length === 0) {
+        leaderboardDiv.innerHTML = '<p class="text-center opacity-70 py-8">Belum ada hasil kuis yang tersimpan</p>';
+        return;
+      }
+      
+      const sortedData = [...leaderboardData].sort((a, b) => b.quiz_score - a.quiz_score).slice(0, 10);
+      
+      leaderboardDiv.innerHTML = '';
+      sortedData.forEach((entry, index) => {
+        const entryDiv = document.createElement('div');
+        entryDiv.className = 'rounded-lg p-4 flex items-center justify-between';
+        
+        let medal = '';
+        if (index === 0) medal = '🥇';
+        else if (index === 1) medal = '🥈';
+        else if (index === 2) medal = '🥉';
+        else medal = `${index + 1}.`;
+        
+        const date = new Date(entry.completed_at);
+        const dateStr = date.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+        
+        entryDiv.innerHTML = `
+          <div class="flex items-center gap-4">
+            <span class="text-2xl font-bold w-12">${medal}</span>
+            <div>
+              <p class="font-bold text-lg">${entry.student_name}</p>
+              <p class="text-sm opacity-70">${entry.chapter_id} • ${dateStr}</p>
+            </div>
+          </div>
+          <div class="text-2xl font-bold">${entry.quiz_score}/5</div>
+        `;
+        
+        leaderboardDiv.appendChild(entryDiv);
+      });
+    }
+
+    function retryQuiz() {
+      startQuiz();
+    }
+
+    function backToChapter() {
+      document.getElementById('quiz-section').classList.add('hidden');
+      document.getElementById('chapter-detail').classList.remove('hidden');
+    }
+
+    function backToHome() {
+      document.getElementById('chapter-detail').classList.add('hidden');
+      document.getElementById('quiz-section').classList.add('hidden');
+      document.getElementById('chapters-section').classList.remove('hidden');
+      document.getElementById('welcome-section').classList.remove('hidden');
+      document.getElementById('leaderboard-section').classList.remove('hidden');
+      currentChapter = 0;
+    }
+
+    async function onConfigChange(config) {
+      const backgroundColor = config.background_color || defaultConfig.background_color;
+      const surfaceColor = config.surface_color || defaultConfig.surface_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const primaryActionColor = config.primary_action_color || defaultConfig.primary_action_color;
+      const secondaryActionColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseSize = config.font_size || defaultConfig.font_size;
+      const baseFontStack = 'system-ui, -apple-system, sans-serif';
+      
+      document.body.style.backgroundColor = surfaceColor;
+      document.body.style.color = textColor;
+      document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+      document.body.style.fontSize = `${baseSize}px`;
+      
+      const header = document.querySelector('header');
+      if (header) {
+        header.style.backgroundColor = backgroundColor;
+      }
+      
+      const siteTitle = document.getElementById('site-title');
+      if (siteTitle) {
+        siteTitle.textContent = config.site_title || defaultConfig.site_title;
+        siteTitle.style.fontSize = `${baseSize * 2}px`;
+      }
+      
+      const siteSubtitle = document.getElementById('site-subtitle');
+      if (siteSubtitle) {
+        siteSubtitle.textContent = config.site_subtitle || defaultConfig.site_subtitle;
+        siteSubtitle.style.fontSize = `${baseSize * 1.25}px`;
+      }
+      
+      const welcomeMessage = document.getElementById('welcome-message');
+      if (welcomeMessage) {
+        welcomeMessage.textContent = config.welcome_message || defaultConfig.welcome_message;
+        welcomeMessage.style.fontSize = `${baseSize * 1.125}px`;
+      }
+      
+      const welcomeSection = document.getElementById('welcome-section');
+      if (welcomeSection) {
+        welcomeSection.style.backgroundColor = surfaceColor;
+        welcomeSection.style.color = textColor;
+      }
+      
+      const chapterCards = document.querySelectorAll('.chapter-card');
+      chapterCards.forEach(card => {
+        card.style.backgroundColor = surfaceColor;
+        card.style.borderLeftColor = primaryActionColor;
+        card.style.color = textColor;
+        
+        const heading = card.querySelector('h3');
+        if (heading) heading.style.fontSize = `${baseSize * 1.5}px`;
+        
+        const paragraph = card.querySelector('p');
+        if (paragraph) paragraph.style.fontSize = `${baseSize}px`;
+        
+        const button = card.querySelector('button');
+        if (button) {
+          button.style.backgroundColor = primaryActionColor;
+          button.style.color = '#ffffff';
+          button.style.fontSize = `${baseSize}px`;
+        }
+      });
+      
+      const chapterDetail = document.getElementById('chapter-detail');
+      if (chapterDetail && !chapterDetail.classList.contains('hidden')) {
+        const detailCard = chapterDetail.querySelector('.rounded-2xl');
+        if (detailCard) {
+          detailCard.style.backgroundColor = surfaceColor;
+          detailCard.style.color = textColor;
+        }
+        
+        const chapterTitle = document.getElementById('chapter-title');
+        if (chapterTitle) chapterTitle.style.fontSize = `${baseSize * 1.875}px`;
+        
+        const chapterSubtitle = document.getElementById('chapter-subtitle');
+        if (chapterSubtitle) chapterSubtitle.style.fontSize = `${baseSize * 1.125}px`;
+        
+        const contentSections = chapterDetail.querySelectorAll('#chapter-content > div > div');
+        contentSections.forEach(section => {
+          section.style.backgroundColor = surfaceColor;
+          section.style.color = textColor;
+          
+          const heading = section.querySelector('h3');
+          if (heading) heading.style.fontSize = `${baseSize * 1.5}px`;
+          
+          const paragraph = section.querySelector('p');
+          if (paragraph) paragraph.style.fontSize = `${baseSize * 1.125}px`;
+        });
+        
+        const startQuizBtn = chapterDetail.querySelector('button[onclick="startQuiz()"]');
+        if (startQuizBtn) {
+          startQuizBtn.style.backgroundColor = primaryActionColor;
+          startQuizBtn.style.color = '#ffffff';
+          startQuizBtn.style.fontSize = `${baseSize * 1.125}px`;
+        }
+      }
+      
+      const backButtons = document.querySelectorAll('button[onclick="backToHome()"], button[onclick="backToChapter()"]');
+      backButtons.forEach(btn => {
+        btn.style.backgroundColor = secondaryActionColor;
+        btn.style.color = '#ffffff';
+        btn.style.fontSize = `${baseSize}px`;
+      });
+      
+      const quizSection = document.getElementById('quiz-section');
+      if (quizSection && !quizSection.classList.contains('hidden')) {
+        const quizCard = quizSection.querySelector('.rounded-2xl');
+        if (quizCard) {
+          quizCard.style.backgroundColor = surfaceColor;
+          quizCard.style.color = textColor;
+        }
+        
+        const quizProgress = document.getElementById('quiz-progress');
+        if (quizProgress) {
+          quizProgress.style.backgroundColor = primaryActionColor;
+        }
+        
+        const questionText = document.getElementById('question-text');
+        if (questionText) questionText.style.fontSize = `${baseSize * 1.25}px`;
+        
+        const quizOptions = document.querySelectorAll('.quiz-option');
+        quizOptions.forEach(option => {
+          option.style.backgroundColor = surfaceColor;
+          option.style.borderColor = secondaryActionColor;
+          option.style.color = textColor;
+          option.style.fontSize = `${baseSize * 1.125}px`;
+        });
+        
+        const saveBtn = document.getElementById('save-btn');
+        if (saveBtn) {
+          saveBtn.style.backgroundColor = primaryActionColor;
+          saveBtn.style.color = '#ffffff';
+          saveBtn.style.fontSize = `${baseSize}px`;
+        }
+        
+        const retryBtn = quizSection.querySelector('button[onclick="retryQuiz()"]');
+        if (retryBtn) {
+          retryBtn.style.backgroundColor = primaryActionColor;
+          retryBtn.style.color = '#ffffff';
+          retryBtn.style.fontSize = `${baseSize}px`;
+        }
+      }
+      
+      const leaderboardSection = document.getElementById('leaderboard-section');
+      if (leaderboardSection) {
+        leaderboardSection.style.backgroundColor = surfaceColor;
+        leaderboardSection.style.color = textColor;
+        
+        const leaderboardTitle = leaderboardSection.querySelector('h2');
+        if (leaderboardTitle) leaderboardTitle.style.fontSize = `${baseSize * 1.875}px`;
+        
+        const leaderboardEntries = leaderboardSection.querySelectorAll('#leaderboard-content > div');
+        leaderboardEntries.forEach(entry => {
+          entry.style.backgroundColor = surfaceColor;
+          entry.style.color = textColor;
+          
+          const name = entry.querySelector('p.font-bold');
+          if (name) name.style.fontSize = `${baseSize * 1.125}px`;
+          
+          const details = entry.querySelector('p.text-sm');
+          if (details) details.style.fontSize = `${baseSize * 0.875}px`;
+        });
+      }
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (value) => {
+                config.surface_color = value;
+                window.elementSdk.setConfig({ surface_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.primary_action_color || defaultConfig.primary_action_color,
+              set: (value) => {
+                config.primary_action_color = value;
+                window.elementSdk.setConfig({ primary_action_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+              set: (value) => {
+                config.secondary_action_color = value;
+                window.elementSdk.setConfig({ secondary_action_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["site_title", config.site_title || defaultConfig.site_title],
+          ["site_subtitle", config.site_subtitle || defaultConfig.site_subtitle],
+          ["welcome_message", config.welcome_message || defaultConfig.welcome_message]
+        ])
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initApp();
+      if (window.elementSdk && window.elementSdk.config) {
+        onConfigChange(window.elementSdk.config);
+      } else {
+        onConfigChange(defaultConfig);
+      }
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9988fbd2403f6112',t:'MTc2MjE0MjYyNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
